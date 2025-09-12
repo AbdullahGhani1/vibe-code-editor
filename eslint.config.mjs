@@ -2,6 +2,7 @@ import { dirname } from "path";
 import { fileURLToPath } from "url";
 
 import { FlatCompat } from "@eslint/eslintrc";
+import importPlugin from "eslint-plugin-import";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -14,7 +15,9 @@ const eslintConfig = [
   ...compat.extends(
     "next/core-web-vitals",
     "next/typescript",
-    "standard",
+    "plugin:import/recommended",
+    "plugin:promise/recommended",
+    "plugin:n/recommended",
     // "plugin:tailwindcss/recommended",
     "prettier"
   ),
@@ -25,6 +28,7 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      "next-auth.d.ts",
       "src/components/ui/**/*",
     ],
   },
@@ -41,9 +45,7 @@ const eslintConfig = [
             "index",
             "object",
           ],
-
           "newlines-between": "always",
-
           pathGroups: [
             {
               pattern: "@app/**",
@@ -51,9 +53,7 @@ const eslintConfig = [
               position: "after",
             },
           ],
-
           pathGroupsExcludedImportTypes: ["builtin"],
-
           alphabetize: {
             order: "asc",
             caseInsensitive: true,
@@ -61,6 +61,11 @@ const eslintConfig = [
         },
       ],
       "comma-dangle": "off",
+      "n/no-missing-import": "off",
+      "n/no-extraneous-import": "off",
+      "n/no-unsupported-features/node-builtins": "off",
+      "@typescript-eslint/triple-slash-reference": "off",
+      "@typescript-eslint/no-non-null-asserted-optional-chain": "off",
     },
   },
   {
@@ -68,6 +73,21 @@ const eslintConfig = [
 
     rules: {
       "no-undef": "off",
+    },
+    plugins: {
+      import: importPlugin,
+    },
+  },
+  {
+    settings: {
+      "import/resolver": {
+        typescript: {
+          project: "./tsconfig.json",
+        },
+        node: {
+          extensions: [".js", ".jsx", ".ts", ".tsx"],
+        },
+      },
     },
   },
 ];

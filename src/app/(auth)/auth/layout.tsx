@@ -1,0 +1,11 @@
+import React, { ReactNode } from "react";
+
+const AuthLayout = ({ children }: { children: ReactNode }) => {
+  return (
+    <main className="flex flex-col justify-center items-center h-screen bg-zinc-800 ">
+      {children}
+    </main>
+  );
+};
+
+export default AuthLayout;
