@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 
-import SignInFormClient from "@/modules/components/SignInFormClient";
+import SignInFormClient from "@/modules/auth/components/SignInFormClient";
 
 const Page = () => {
   return (
